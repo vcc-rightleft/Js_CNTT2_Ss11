@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const students = [];
+
+      function createStudent() {
+        const id = prompt("Nhập ID (Mã định danh):");
+        if (!id) return;
+        if (students.some((s) => s.id === id)) {
+          alert("ID đã tồn tại!");
+          return;
+        }
+        const name = prompt("Nhập tên sinh viên:");
+        const age = parseInt(prompt("Nhập tuổi:"));
+        const gpa = parseFloat(prompt("Nhập điểm trung bình (GPA):"));
+        const status = prompt("Nhập trạng thái (active/inactive):");
+
+        students.push({ id, name, age, gpa, status });
+        alert("Thêm sinh viên thành công!");
+      }
+
+      function readAllStudents() {
+        console.table(students);
+        let msg = "Danh sách sinh viên:\n";
+        students.forEach((s) => {
+          msg += `ID: ${s.id} | Tên: ${s.name} | Tuổi: ${s.age} | GPA: ${s.gpa} | Status: ${s.status}\n`;
+        });
+        alert(msg);
+      }
+
+      function filterScholarship() {
+        const candidates = students.filter((s) => s.gpa > 8.0);
+        console.table(candidates);
+        let msg = "Danh sách học bổng (GPA > 8.0):\n";
+        candidates.forEach((s) => {
+          msg += `${s.name} - GPA: ${s.gpa}\n`;
+        });
+        alert(msg);
+      }
+
+      function updateStudent() {
+        const id = prompt("Nhập ID sinh viên cần cập nhật:");
+        const student = students.find((s) => s.id === id);
+        if (student) {
+          const newName = prompt("Nhập tên mới:", student.name);
+          const newGpa = parseFloat(prompt("Nhập GPA mới:", student.gpa));
+
+          if (newName) student.name = newName;
+          if (!isNaN(newGpa)) student.gpa = newGpa;
+          alert("Cập nhật thành công!");
+        } else {
+          alert("Không tìm thấy sinh viên!");
+        }
+      }
+
+      function deleteStudent() {
+        const id = prompt("Nhập ID sinh viên cần xóa:");
+        const index = students.findIndex((s) => s.id === id);
+        if (index !== -1) {
+          students.splice(index, 1);
+          alert("Xóa thành công!");
+        } else {
+          alert("Không tìm thấy sinh viên!");
+        }
+      }
+
+      function complianceVerification() {
+        const hasUnderage = students.some((s) => s.age < 18);
+        const allActive = students.every((s) => s.status === "active");
+        alert(
+          `Có sinh viên < 18 tuổi: ${hasUnderage}\nToàn bộ là "active": ${allActive}`,
+        );
+      }
+
+      function academicStatistics() {
+        if (students.length === 0) {
+          alert("Danh sách trống!");
+          return;
+        }
+        const totalGpa = students.reduce((sum, s) => sum + s.gpa, 0);
+        const avg = totalGpa / students.length;
+        alert(`Điểm trung bình GPA: ${avg.toFixed(2)}`);
+      }
+
+      function dataNormalization() {
+        const normalized = students.map((s) => ({
+          ...s,
+          name: s.name.toUpperCase(),
+        }));
+        console.table(normalized);
+        alert("Đã chuẩn hóa tên (xem console).");
+      }
+
+      while (true) {
+        const choice = prompt(
+          "QUẢN LÝ SINH VIÊN\n" +
+            "1. Create Student\n" +
+            "2. Read All Students\n" +
+            "3. Filter Scholarship Candidates\n" +
+            "4. Update Student Profile\n" +
+            "5. Delete Record\n" +
+            "6. Compliance Verification\n" +
+            "7. Academic Statistics\n" +
+            "8. Data Normalization\n" +
+            "0. Exit",
+        );
+
+        if (choice === "0" || choice === null) break;
+
+        switch (choice) {
+          case "1":
+            createStudent();
+            break;
+          case "2":
+            readAllStudents();
+            break;
+          case "3":
+            filterScholarship();
+            break;
+          case "4":
+            updateStudent();
+            break;
+          case "5":
+            deleteStudent();
+            break;
+          case "6":
+            complianceVerification();
+            break;
+          case "7":
+            academicStatistics();
+            break;
+          case "8":
+            dataNormalization();
+            break;
+          default:
+            alert("Lựa chọn không hợp lệ!");
+        }
+      }
+    </script>
+  </body>
+</html>
